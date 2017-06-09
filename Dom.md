@@ -53,34 +53,52 @@
 （3）所有子节点的列表
 
 - （1）previousSibling 
+
 （2）Node    
+
 （3）指向前一个兄弟节点；如果这个节点就是第一个兄弟节点，那么该值为null
 
 - （1）nextSibling
+
 （2）Node    
+
 （3）指向后一个兄弟节点；如果这个节点就是最后一个兄弟节点，那么该值为null
 
 - （1）hasChildNodes() 
+
 （2）Boolean 
+
 （3）当childNodes包含一个或多个节点时，返回真
 
 - （1）attributes  
+
 （2）NamedNodeMap 
+
 （3）包含了代表一个元素的特性的Attr对象；仅用于Element节点
 
 - （1）appendChild(node) 
+
 （2）Node    
+
 （3）将node添加到childNodes的末尾
 
 - （1）removeChild(node) 
+
 （2）Node    
+
 （3）从childNodes中删除node
 
 - （1）replaceChild(newnode, oldnode) 
+
 （2）Node    
+
 （3）将childNodes中的oldnode替换成newnode
 
 - （1）insertBefore(newnode, refnode) 
+
 （2）Node    
+
 （3）在childNodes中的refnode之前插入newnode
+
+
 
