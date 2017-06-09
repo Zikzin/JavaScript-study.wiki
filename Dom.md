@@ -8,7 +8,7 @@
 - DOM 把一个文档表示为一棵家谱树（父，子，兄弟）
 - DOM定义了Node的接口以及许多种节点类型来表示XML节点的多个方面
 
-## 二、节点及其类型
+## 二、节点（node）及其类型
 ### 1、节点
    *  由结构图中我们可以看到，整个文档就是一个文档节点。 
    *  而每一个HMTL标签都是一个元素节点。 
@@ -197,5 +197,42 @@ function test(){
 - var booleanValue = element.hasChildNodes();
 - 文本节点和属性节点不可能再包含任何子节点，所以对这两类节点使用 hasChildNodes 方法的返回值永远是 false.
 - 如果 hasChildNodes 方法的返回值是 false，则 childNodes,firstChild,lastChild 将是空数组和空字符串。
+` var selectElements=document.getElementsByTagName("select");
+ alert(selectElements[0].hasChildNodes())
+
+var inputElements=document.getElementsByTagName("input");
+for(var i=0;i<inputElements.length;i++){
+     alert(inputElements[i].hasChildNodes());
+}
+`
+## 五、DOM 属性 
+###  1、nodeName
+- 文档里的每个节点都有以下属性。
+- nodeName:一个字符串，其内容是给定节点的名字。
+- var name = node.nodeName;
+   * 如果节点是元素节点，nodeName返回这个元素的名称
+   * 如果是属性节点，nodeName返回这个属性的名称
+   * 如果是文本节点，nodeName返回一个内容为#text 的字符串 
+- 注:nodeName 是一个只读属性。
+
+### 2、nodeType
+- nodeType：返回一个整数，这个数值代表着给定节点的类型。
+- nodeType 属性返回的整数值对应着 12 种节点类型,常用的有三种：
+- Node.ELEMENT_NODE    ---1    -- 元素节点
+- Node.ATTRIBUTE_NODE  ---2    -- 属性节点
+- Node.TEXT_NODE       ---3    -- 文本节点
+- nodeType 是个只读属性
+
+### 3、nodeValue
+- nodeValue：返回给定节点的当前值（字符串）
+- 如果给定节点是一个属性节点，返回值是这个属性的值。
+- 如果给定节点是一个文本节点，返回值是这个文本节点的内容。
+- 如果给定节点是一个元素节点，返回值是 null
+- nodeValue 是一个 读/写 属性，但不能对元素节点的 nodeValue 属性设置值，但可以为文本节点的 nodeValue 属性设置一个值。
+  ` var li = document.getElementById(“li”);`
+   `if(li.firstChild.nodeType == 3)`
+      `li.firstChild.nodeValue = “天天向上”;`
+
+
 
 
