@@ -22,8 +22,12 @@
 - （1）特性/方法      
 （2）类型/返回类型     
 （3）说明
-- （1）nodeName      （2）String           （3）节点的名字；根据节点的类型而定义
-- （1）nodeValue     （2）String           （3）节点的值；根据节点的类型而定义
+- （1）nodeName      
+（2）String           
+（3）节点的名字；根据节点的类型而定义
+- （1）nodeValue     
+（2）String           
+（3）节点的值；根据节点的类型而定义
 - （1）nodeType     （2）Number   （3）节点的类型常量值之一
 - （1）ownerDocument（2）Document   （3）指向这个节点所属的文档
 - （1）firstChild    （2）Node   （3）指向在childNodes列表中的第一个节点
