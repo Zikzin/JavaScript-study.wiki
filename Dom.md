@@ -84,5 +84,118 @@
   （2）Node         
   （3）在childNodes中的refnode之前插入newnode
 
+## 四、查找元素节点
+### 1、getElementById() 
+- 寻找一个有着给定 id 属性值的元素，返回值是一个有着给定 id 属性值的元素节点。如果不存在这样的元素，它返回 null.
+var oElement = document.getElementById ( sID )
+- 该方法只能用于 document 对象
+
+`<input type=“text” value=“5周年" id="tid">
+ function test(){
+    var usernameElement=document.getElementById(“tid");
+    //获取元素的值
+    alert("usernameElement.value: "+usernameElement.value)
+    //获取元素的类型 
+    alert("usernameElement.type: "+usernameElement.type)
+}
+`
+
+### 2、getElementsByName()
+- 寻找有着给定name属性的所有元素，这个方法将返回一个节点集合，这个集合可以当作一个数组来处理。这个集合的 length 属性等于当前文档里有着给定name属性的所有元素的总个数。
+` <form name="form1">
+        <input type="text" name="tname" value="国庆60年_1" /><br>
+        <input type="text" name="tname" value="国庆60年_2" /><br>
+        <input type="text" name="tname" value="国庆60年_3" /><br>
+        <input type="button" name="ok" value="保存" id="ok"  onclick="test();">
+ </form>  
+function test(){
+     var tnameArray=document.getElementsByName("tname");
+     alert(tnameArray.length);
+     for(var i=0;i<tnameArray.length;i++){
+             window.alert(tnameArray[i].value);
+      } 
+  }
+`
+`<input type="text" name="username" value="国庆60年_1" /><br>
+  <input type="text" name="username" value="国庆60年_2" /><br>
+  <input type="text" name="username" value="国庆60年_3" /><br>
+        <input type="button" name="ok" value="保存" id="ok"><br>
+<script language="JavaScript">     
+     //该方法返回是数组类型 
+  var usernameElements=document.getElementsByName("username");
+  for (var i = 0; i < usernameElements.length; i++) {
+        //获取元素的类型
+        //alert(usernameElements[i].type)
+        //获取元素value的值
+        //alert(usernameElements[i].value);
+        //采用函数直接量的方法
+       usernameElements[i].onchange = function(){
+           alert(this.value);
+       }
+}
+  </script>
+`
+### 3、getElementsByTagName()
+- 寻找有着给定标签名的所有元素，这个方法将返回一个节点集合，这个集合可以当作一个数组来处理。这个集合的 length 属性等于当前文档里有着给定标签名的所有元素的总个数。
+`  var elements = document.getElementsByTagName(tagName);
+   var elements = element.getElementsByTagName(tagName);
+`
+- 该方法不必非得用在整个文档上。它也可以用来在某个特定元素的子节点当中寻找有着给定标签名的元素。
+`var container =   document.getElementById(“sid”);
+   var elements = container.getElementsByTagName(“p”);
+   alert(elements .length);
+`
+`//   //处理input
+// var inputElements=document.getElementsByTagName("input");
+//     //输出input标签的长度
+// //alert(inputElements.length);
+//  for(var i=0;i<inputElements.length;i++){
+//   if(inputElements[i].type!='button'){//submit
+// alert(inputElements[i].value);
+// }
+//  }
+
+//处理select
+//   //获取select标签
+//   var selectElements=document.getElementsByTagName("select");
+//   //获取select下的子标签
+//   for(var j=0;j<selectElements.length;j++){
+//    var optionElements=selectElements[j].getElementsByTagName("option");
+//   for(var i=0;i<optionElements.length;i++){
+//   alert(optionElements[i].value);
+//   }
+//   }
+  
+  
+  var textareaElements=document.getElementsByTagName("textarea");
+  alert(textareaElements[0].value);
+`
+` var inputElements=document.getElementsByTagName("input");
+ for(var i=0;i<inputElements.length;i++){
+ if (inputElements.type != 'submit') {
+     inputElements[i].onchange = function(){
+            alert(this.value)
+     };
+  }
+    
+    var selectElements=document.getElementsByTagName("select");
+    for (var i = 0; i < selectElements.length; i++) {
+          selectElements[i].onchange=function(){ 
+               alert(this.value);
+          }
+     }
+`
+` var textareaElements=document.getElementsByTagName("textarea");
+ for (var i = 0; i < textareaElements.length; i++) {
+     textareaElements[i].onchange = function(){
+           alert(this.value);
+    };
+ }
+`
+### 4、查看是否存在子节点 hasChildNodes()	
+- 该方法用来检查一个元素是否有子节点，返回值是 true 或 false.
+- var booleanValue = element.hasChildNodes();
+- 文本节点和属性节点不可能再包含任何子节点，所以对这两类节点使用 hasChildNodes 方法的返回值永远是 false.
+- 如果 hasChildNodes 方法的返回值是 false，则 childNodes,firstChild,lastChild 将是空数组和空字符串。
 
 
