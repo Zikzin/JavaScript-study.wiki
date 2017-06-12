@@ -388,7 +388,7 @@ loveElement.appendChild(pElement);
  //插入
  parentCityNode.insertBefore(shanghaiNode,beijingNode);
 `
-  - `<ul id="city">
+`<ul id="city">
         <li value="beijing^" id="beijing">北京</li>
  </ul>
  //获取父节点
