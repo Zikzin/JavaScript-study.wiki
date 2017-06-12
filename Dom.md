@@ -433,8 +433,7 @@ loveElement.appendChild(pElement);
   - 节点 targetNode 必须是 element 元素的一个子节点
   - 该方法通常与 createElement() 和 createTextNode() 配合使用
 
-
-  `  <ul id="city">     <li value="beijing^" id="beijing">北京</li>        </ul>
+`<ul id="city">     <li value="beijing^" id="beijing">北京</li>        </ul>
   <ul id="city01">   <li value="shanghai^" id="shanghai">上海</li>          </ul>
  //获取父节点
  var parentCityNode=document.getElementById("city");
@@ -442,8 +441,8 @@ loveElement.appendChild(pElement);
  var beijingNode=document.getElementById("beijing");
  var shanghaiNode=document.getElementById("shanghai");
  //插入
- parentCityNode.insertBefore(shanghaiNode,beijingNode);
-`
+ parentCityNode.insertBefore(shanghaiNode,beijingNode);`
+
 
 
 `<ul id="city">
