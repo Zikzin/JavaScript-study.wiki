@@ -102,7 +102,8 @@ var oElement = document.getElementById ( sID )
 
 ### 2、getElementsByName()
 - 寻找有着给定name属性的所有元素，这个方法将返回一个节点集合，这个集合可以当作一个数组来处理。这个集合的 length 属性等于当前文档里有着给定name属性的所有元素的总个数。
-` <form name="form1">
+
+`<form name="form1">
         <input type="text" name="tname" value="国庆60年_1" /><br>
         <input type="text" name="tname" value="国庆60年_2" /><br>
         <input type="text" name="tname" value="国庆60年_3" /><br>
