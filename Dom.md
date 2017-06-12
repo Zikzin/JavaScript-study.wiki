@@ -102,6 +102,8 @@ var oElement = document.getElementById ( sID )
 
 ### 2、getElementsByName()
 - 寻找有着给定name属性的所有元素，这个方法将返回一个节点集合，这个集合可以当作一个数组来处理。这个集合的 length 属性等于当前文档里有着给定name属性的所有元素的总个数。
+
+
 ` <form name="form1">
         <input type="text" name="tname" value="国庆60年_1" /><br>
         <input type="text" name="tname" value="国庆60年_2" /><br>
@@ -116,6 +118,8 @@ function test(){
       } 
   }
 `
+
+
 `<input type="text" name="username" value="国庆60年_1" /><br>
   <input type="text" name="username" value="国庆60年_2" /><br>
   <input type="text" name="username" value="国庆60年_3" /><br>
@@ -135,16 +139,26 @@ function test(){
 }
   </script>
 `
+
+
 ### 3、getElementsByTagName()
 - 寻找有着给定标签名的所有元素，这个方法将返回一个节点集合，这个集合可以当作一个数组来处理。这个集合的 length 属性等于当前文档里有着给定标签名的所有元素的总个数。
+
+
 `  var elements = document.getElementsByTagName(tagName);
    var elements = element.getElementsByTagName(tagName);
 `
+
+
 - 该方法不必非得用在整个文档上。它也可以用来在某个特定元素的子节点当中寻找有着给定标签名的元素。
+
+
 `var container =   document.getElementById(“sid”);
    var elements = container.getElementsByTagName(“p”);
    alert(elements .length);
 `
+
+
 `//   //处理input
 // var inputElements=document.getElementsByTagName("input");
 //     //输出input标签的长度
@@ -170,6 +184,8 @@ function test(){
   var textareaElements=document.getElementsByTagName("textarea");
   alert(textareaElements[0].value);
 `
+
+
 ` var inputElements=document.getElementsByTagName("input");
  for(var i=0;i<inputElements.length;i++){
  if (inputElements.type != 'submit') {
@@ -185,6 +201,8 @@ function test(){
           }
      }
 `
+
+
 ` var textareaElements=document.getElementsByTagName("textarea");
  for (var i = 0; i < textareaElements.length; i++) {
      textareaElements[i].onchange = function(){
@@ -192,11 +210,15 @@ function test(){
     };
  }
 `
+
+
 ### 4、查看是否存在子节点 hasChildNodes()	
 - 该方法用来检查一个元素是否有子节点，返回值是 true 或 false.
 - var booleanValue = element.hasChildNodes();
 - 文本节点和属性节点不可能再包含任何子节点，所以对这两类节点使用 hasChildNodes 方法的返回值永远是 false.
 - 如果 hasChildNodes 方法的返回值是 false，则 childNodes,firstChild,lastChild 将是空数组和空字符串。
+
+
 ` var selectElements=document.getElementsByTagName("select");
  alert(selectElements[0].hasChildNodes())
 
@@ -205,6 +227,8 @@ for(var i=0;i<inputElements.length;i++){
      alert(inputElements[i].hasChildNodes());
 }
 `
+
+
 ## 五、DOM 属性 
 ###  1、nodeName
 - 文档里的每个节点都有以下属性。
@@ -229,11 +253,17 @@ for(var i=0;i<inputElements.length;i++){
 - 如果给定节点是一个文本节点，返回值是这个文本节点的内容。
 - 如果给定节点是一个元素节点，返回值是 null
 - nodeValue 是一个 读/写 属性，但不能对元素节点的 nodeValue 属性设置值，但可以为文本节点的 nodeValue 属性设置一个值。
+
+
   ` var li = document.getElementById(“li”);`
+
+
    `if(li.firstChild.nodeType == 3)`
       `li.firstChild.nodeValue = “天天向上”;`
 
 - 元素节点：
+
+
 `//测试元素节点,输出节点名称,节点的类型,节点的值
   var liElements=document.getElementsByTagName("li");
   for(var i=0;i<liElements.length;i++){
@@ -242,6 +272,7 @@ for(var i=0;i<inputElements.length;i++){
      alert(liElements[i].nodeValue);
   }
 `
+
 
 - 属性节点：
 `//测试属性节点,输出属性节点名称,节点的类型,节点的值
@@ -255,6 +286,8 @@ for(var i=0;i<inputElements.length;i++){
 `
 
 - 文本节点
+
+
 ` //测试元素节点,输出节点名称,节点的类型,节点的值
   var liElements=document.getElementsByTagName("li");
   for(var i=0;i<liElements.length;i++){
@@ -271,11 +304,15 @@ for(var i=0;i<inputElements.length;i++){
    alert(liElements[i].firstChild.nodeValue);
   }
 `
+
+
 ### 4、替换节点 replaceChild()
 - 把一个给定父元素里的一个子节点替换为另外一个子节点
 - var reference = element.replaceChild(newChild,oldChild);
 - 返回值是一个指向已被替换的那个子节点的引用指针。
 - 如果被插入的子节点还有子节点，则那些子节点也被插入到目标节点中
+
+
 ` //方法一
 //  var cityElement=document.getElementById("city");
 //  var loveElement=document.getElementById("love");
@@ -303,7 +340,9 @@ for(var i=0;i<inputElements.length;i++){
 - 给定属性的值将以字符串的形式返回，如果给定属性不存在，getAttribute() 将返回一个空字符串.
 - 通过属性获取属性节点
 - getAttributeNode(属性的名称)--Node
-- `  <li name="beijing" id="bj">北京</li> 
+
+
+`  <li name="beijing" id="bj">北京</li> 
     
    //通过属性名获取属性的值
      var  bjElement=document.getElementById("bj");
@@ -316,12 +355,15 @@ for(var i=0;i<inputElements.length;i++){
        alert(eduNode.nodeType);
        alert(eduNode.nodeName);
 `
+
 ### 6、设置属性节点 setAttribute()
 - 将给定元素节点添加一个新的属性值或改变它的现有属性的值。element.setAttribute(attributeName,attributeValue);
 - 属性的名字和值必须以字符串的形式传递给此方法
 - 如果这个属性已经存在，它的值将被刷新；
 - 如果不存在，setAttribute()方法将先创建它再为其赋值。
-- `   <li  id="bj" >北京</li> 
+
+
+ `   <li  id="bj" >北京</li> 
 
    //获取元素的引用
    var bjElement=document.getElementById("bj");
@@ -331,11 +373,14 @@ for(var i=0;i<inputElements.length;i++){
    var nameValue=bjElement.getAttribute("name");
    alert("nameValue "+nameValue);
 `
+
+
 ### 7、创建新元素节点 createElement()
 - 按照给定的标签名创建一个新的元素节点。方法只有一个参数：将被创建的元素的名字，是一个字符串.var reference = document.createElement(element);
 - 方法的返回值：是一个指向新建节点的引用指针。返回值是一个元素节点，所以它的 nodeType 属性值等于 1。
 - 新元素节点不会自动添加到文档里，新节点没有 nodeParent 属性，它只是一个存在于 JavaScript 上下文的对象.
 - var pElement = document.createElement("p");
+
 `   //创建一个新的元素
   var pElement=document.createElement("li");
   //设置属性值
@@ -350,22 +395,29 @@ loveElement.appendChild(pElement);
   var pidElement=document.getElementById("pid");
   alert(pidElement.getAttribute("id"));
 `
+
+
+
 ### 8、创建新文本节点  createTextNode()
 - 创建一个包含着给定文本的新文本节点。这个方法的返回值是一个指向新建文本节点引用指针。var textNode = document.createTextNode(text);
 - 方法只有一个参数：新建文本节点所包含的文本字符串
 - 方法的返回值：是一个指向新建节点的引用指针。它是一个文本节点，所以它的 nodeType 属性等于 3.
 - 新元素节点不会自动添加到文档里，新节点没有 nodeParent 属性
-- `      var pElementText=document.createElement("li");
+
+ `      var pElementText=document.createElement("li");
   var textElement=document.createTextNode("南京");
   pElementText.appendChild(textElement);
 `
+
+
 ### 9、插入节点
 - appendChild()
   - 为给定元素增加一个子节点：var newreference = element.appendChild(newChild)。 给定子节点 newChild 将成为给定元素节点 element 的最后一个子节点。
   - 方法的返回值是一个指向新增子节点的引用指针。
   - 该方法通常与 createElement() createTextNode() 配合使用
   - 新节点可以被追加给文档中的任何一个元素
-  - ` var newliElement=document.createElement("li");
+
+ ` var newliElement=document.createElement("li");
  var textNode=document.createTextNode("北京");
  newliElement.appendChild(textNode);
  document.body.appendChild(newliElement);
@@ -374,10 +426,14 @@ loveElement.appendChild(pElement);
  var textValue=liElement[0].firstChild.nodeValue;
  alert(textValue);
 `
+
+
 - insertBefore()
   - 把一个给定节点插入到一个给定元素节点的给定子节点的前面 var reference =  element.insertBefore(newNode,targetNode);节点 newNode 将被插入到元素节点 element 中并出现在节点 targetNode 的前面.
   - 节点 targetNode 必须是 element 元素的一个子节点
   - 该方法通常与 createElement() 和 createTextNode() 配合使用
+
+
   `  <ul id="city">     <li value="beijing^" id="beijing">北京</li>        </ul>
   <ul id="city01">   <li value="shanghai^" id="shanghai">上海</li>          </ul>
  //获取父节点
@@ -388,6 +444,8 @@ loveElement.appendChild(pElement);
  //插入
  parentCityNode.insertBefore(shanghaiNode,beijingNode);
 `
+
+
 `<ul id="city">
         <li value="beijing^" id="beijing">北京</li>
  </ul>
