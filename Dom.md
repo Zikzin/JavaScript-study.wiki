@@ -401,7 +401,7 @@ var oElement = document.getElementById ( sID )
 
 
 ### 9、插入节点
-- appendChild()
+- （1）appendChild()
   - 为给定元素增加一个子节点：var newreference = element.appendChild(newChild)。 给定子节点 newChild 将成为给定元素节点 element 的最后一个子节点。
   - 方法的返回值是一个指向新增子节点的引用指针。
   - 该方法通常与 createElement() createTextNode() 配合使用
@@ -417,7 +417,7 @@ var oElement = document.getElementById ( sID )
  `alert(textValue);`
 
 
-- insertBefore()
+- （2）insertBefore()
   - 把一个给定节点插入到一个给定元素节点的给定子节点的前面 var reference =  element.insertBefore(newNode,targetNode);节点 newNode 将被插入到元素节点 element 中并出现在节点 targetNode 的前面.
   - 节点 targetNode 必须是 element 元素的一个子节点
   - 该方法通常与 createElement() 和 createTextNode() 配合使用
@@ -447,6 +447,78 @@ var oElement = document.getElementById ( sID )
  `newShanghaiNode.appendChild(newTextNode);`
  `//插入节点`
  `parentCityNode.insertBefore(newShanghaiNode,beijingNode);`
+
+
+- （3）DOM 没有提供 insertAfter() 方法
+`function insertAfter(newElement,targetElement){`
+   `//获取目标元素的父节点`
+`var parentElement=targetElement.parentNode;`
+   `//如果目标元素是最后一个元素,则新元素插入到目标元素的后面`
+`if(parentElement.lastChild==targetElement){`
+    `parentElement.appendChild(newElement);`
+`}else{//如果目标元素不是最后一个元素,则新元素插入到目标元素的的`
+   `//下一个兄弟节点的前面,即目标元素的后面`
+   `parentElement.insertBefore(newElement,targetElement.nextSibling);`
+`}`
+ `}`
+
+### 10、删除节点 removeChild()
+- 从一个给定元素里删除一个子节点 var reference = element.removeChild(node);
+- 返回值是一个指向已被删除的子节点的引用指针。
+- 某个节点被removeChild()方法删除时,这个节点所包含的所有子节点将同时被删除。
+
+` <ul id="city">  <li value="beijing^" id="beijing">北京</li> </ul>`
+ `var ulElement=document.getElementById("city");`
+ `var liElement=document.getElementById("beijing");`
+ `ulElement.removeChild(liElement);`
+
+- 如果想删除某个节点，但不知道它的父节点是哪一个，parentNode 属性可以帮忙。
+
+`<ul id="city">  <li value="beijing^" id="beijing">北京</li> </ul>`
+   `var liElement=document.getElementById("beijing");`
+   `var parentElement=liElement.parentNode;`
+   `parentElement.removeChild(liElement);`
+
+### 11、遍历节点树 ChildNodes
+- ChildNodes：返回一个数组，这个数组由给定元素节点的子节点构成：var nodeList = node.childNodes;
+- 文本节点和属性节点都不可能再包含任何子节点，所以它们的 ChildNodes 属性永远会返回一个空数组。
+- 如果想知道某个元素有没有子节点，可以用 hasChildNodes 方法。
+- 如果想知道某个元素有多少个子节点，可以用 childNodes 数组的 length 属性。
+- childNodes 属性是一个只读属性。
+
+### 12、获取第一个子节点 firstChild
+- 该属性返回一个给定元素节点的第一个子节点，返回这个节点对象的指针var reference = node.firstChild;
+- 文本节点和属性节点都不可能包含任何子节点，所以它们的 firstChild 属性永远会返回 null。
+- 某个元素的 firstChild 属性等价于这个元素的 childNodes 节点集合中的第一个节点，即：
+  var reference = node.ChildNodes[0];
+- firstChild 属性是一个只读属性。
+
+### 13、获取最后一个子节点 lastChild
+- lastChild：对应 firstChild 的一个属性。
+- nextSibling: 返回一个给定节点的下一个兄弟节点。
+- parentNode：返回一个给定节点的父节点。
+  - parentNode 属性返回的节点永远是一个元素节点，因为只有元素节点才有可能包含子节点。
+  - document 节点的没有父节点。
+- previousSibling：返回一个给定节点的上一个兄弟节点
+
+### 14、innerHTML属性
+- 浏览器几乎都支持该属性，但不是 DOM 标准的组成部分
+- innerHTML 属性可以用来读，写某给定元素里的 HTML 内容
+`<div id="city"></div>`
+
+  `var divElement=document.getElementById("city");`
+  `divElement.innerHTML="<li value='beijing^'' id='beijing'>北京</li>";`
+
+### 15、显示弹出窗口（方案一）
+- 语法：vReturnValue = window.showModalDialog ( sURL, vArguments , sFeatures )
+- 参数说明： 
+  - sURL--必选参数,用来指定对话框要显示的文档的URL。 
+  - vArguments--可选参数，用来向对话框传递参数。传递的参数类型不限，包括数组等。对话框通过window.dialogArguments来取得传递进来的参数。 
+  - sFeatures--可选参数，用来描述对话框的外观等信息，可以使用一个或几个，用分号“;”隔开。
+
+### 16、显示弹出窗口（方案二） window.opener 
+- 用法：window.opener 返回的是创建当前窗口的那个窗口的引用，比如点击了a.htm上的一个链接而打开了b.htm，然后我们打算在b.htm上输入一个值然后赋予a.htm上的一个id为“name”的text中，就可以写为： window.opener.document.getElementById("name").value = "输入的数据";
+
 
 
 
