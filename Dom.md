@@ -111,105 +111,103 @@ var oElement = document.getElementById ( sID )
         `<input type="button" name="ok" value="保存" id="ok"  onclick="test();">`
 </form> `
  
-function test(){
-     var tnameArray=document.getElementsByName("tname");
-     alert(tnameArray.length);
-     for(var i=0;i<tnameArray.length;i++){
-             window.alert(tnameArray[i].value);
-      } 
-  }`
+`function test(){`
+     `var tnameArray=document.getElementsByName("tname");`
+     `alert(tnameArray.length);`
+     `for(var i=0;i<tnameArray.length;i++){`
+             `window.alert(tnameArray[i].value);`
+      `} `
+`}`
 
 
 
-`<input type="text" name="username" value="国庆60年_1" /><br>
-  <input type="text" name="username" value="国庆60年_2" /><br>
-  <input type="text" name="username" value="国庆60年_3" /><br>
-  <input type="button" name="ok" value="保存" id="ok"><br>
-<script language="JavaScript">     
-     //该方法返回是数组类型 
-  var usernameElements=document.getElementsByName("username");
-  for (var i = 0; i < usernameElements.length; i++) {
-        //获取元素的类型
-        //alert(usernameElements[i].type)
-        //获取元素value的值
-        //alert(usernameElements[i].value);
-        //采用函数直接量的方法
-       usernameElements[i].onchange = function(){
-           alert(this.value);
-       }
-}
-</script>`
+`<input type="text" name="username" value="国庆60年_1" /><br>`
+  `<input type="text" name="username" value="国庆60年_2" /><br>`
+  `<input type="text" name="username" value="国庆60年_3" /><br>`
+  `<input type="button" name="ok" value="保存" id="ok"><br>`
+`<script language="JavaScript">     `
+     `//该方法返回是数组类型 `
+  `var usernameElements=document.getElementsByName("username");`
+  `for (var i = 0; i < usernameElements.length; i++) {`
+        `//获取元素的类型`
+        `//alert(usernameElements[i].type)`
+        `//获取元素value的值`
+        `//alert(usernameElements[i].value);`
+        `//采用函数直接量的方法`
+       `usernameElements[i].onchange = function(){`
+           `alert(this.value);`
+       `}`
+`}`
+`</script>`
 
 
 ### 3、getElementsByTagName()
 - 寻找有着给定标签名的所有元素，这个方法将返回一个节点集合，这个集合可以当作一个数组来处理。这个集合的 length 属性等于当前文档里有着给定标签名的所有元素的总个数。
 
 
-`var elements = document.getElementsByTagName(tagName);
-   var elements = element.getElementsByTagName(tagName);
-`
+` var elements = document.getElementsByTagName(tagName);`
+ `var elements = element.getElementsByTagName(tagName);`
+
 
 
 - 该方法不必非得用在整个文档上。它也可以用来在某个特定元素的子节点当中寻找有着给定标签名的元素。
 
-
-`var container =   document.getElementById(“sid”);
-   var elements = container.getElementsByTagName(“p”);
-   alert(elements .length);
-`
+   `var container =   document.getElementById(“sid”);`
+   `var elements = container.getElementsByTagName(“p”);`
+   `alert(elements .length);`
 
 
-`//处理input
-// var inputElements=document.getElementsByTagName("input");
-//     //输出input标签的长度
-// //alert(inputElements.length);
-//  for(var i=0;i<inputElements.length;i++){
-//   if(inputElements[i].type!='button'){//submit
-// alert(inputElements[i].value);
-// }
-//  }
 
-//处理select
-//   //获取select标签
-//   var selectElements=document.getElementsByTagName("select");
-//   //获取select下的子标签
-//   for(var j=0;j<selectElements.length;j++){
-//    var optionElements=selectElements[j].getElementsByTagName("option");
-//   for(var i=0;i<optionElements.length;i++){
-//   alert(optionElements[i].value);
-//   }
-//   }
+`//处理input`
+`// var inputElements=document.getElementsByTagName("input");`
+`//     //输出input标签的长度`
+`// //alert(inputElements.length);`
+`//  for(var i=0;i<inputElements.length;i++){`
+`//   if(inputElements[i].type!='button'){//submit`
+`// alert(inputElements[i].value);`
+`// }`
+`//  }`
+
+`//处理select`
+`//   //获取select标签`
+`//   var selectElements=document.getElementsByTagName("select");`
+`//   //获取select下的子标签`
+`//   for(var j=0;j<selectElements.length;j++){`
+`//    var optionElements=selectElements[j].getElementsByTagName("option");`
+`//   for(var i=0;i<optionElements.length;i++){`
+`//   alert(optionElements[i].value);`
+`//   }`
+`//   }`
   
   
-  var textareaElements=document.getElementsByTagName("textarea");
-  alert(textareaElements[0].value);
-`
+  `var textareaElements=document.getElementsByTagName("textarea");`
+  `alert(textareaElements[0].value);`
 
 
-` var inputElements=document.getElementsByTagName("input");
- for(var i=0;i<inputElements.length;i++){
- if (inputElements.type != 'submit') {
-     inputElements[i].onchange = function(){
-            alert(this.value)
-     };
-  }
+` var inputElements=document.getElementsByTagName("input");`
+ `for(var i=0;i<inputElements.length;i++){`
+ `if (inputElements.type != 'submit') {`
+     `inputElements[i].onchange = function(){`
+            `alert(this.value)`
+     `};`
+  `}`
     
-    var selectElements=document.getElementsByTagName("select");
-    for (var i = 0; i < selectElements.length; i++) {
-          selectElements[i].onchange=function(){ 
-               alert(this.value);
-          }
-     }
-`
+    `var selectElements=document.getElementsByTagName("select");`
+    `for (var i = 0; i < selectElements.length; i++) {`
+          `selectElements[i].onchange=function(){ `
+               `alert(this.value);`
+          `}`
+     `}`
 
 
-` var textareaElements=document.getElementsByTagName("textarea");
- for (var i = 0; i < textareaElements.length; i++) {
-     textareaElements[i].onchange = function(){
-           alert(this.value);
-    };
- }
-`
+
+`var textareaElements=document.getElementsByTagName("textarea");`
+ `for (var i = 0; i < textareaElements.length; i++) {`
+     `textareaElements[i].onchange = function(){`
+           `alert(this.value);`
+    `};`
+ `}`
+
 
 
 ### 4、查看是否存在子节点 hasChildNodes()	
@@ -219,14 +217,13 @@ function test(){
 - 如果 hasChildNodes 方法的返回值是 false，则 childNodes,firstChild,lastChild 将是空数组和空字符串。
 
 
-` var selectElements=document.getElementsByTagName("select");
- alert(selectElements[0].hasChildNodes())
+`var selectElements=document.getElementsByTagName("select");`
+ `alert(selectElements[0].hasChildNodes())`
 
-var inputElements=document.getElementsByTagName("input");
-for(var i=0;i<inputElements.length;i++){
-     alert(inputElements[i].hasChildNodes());
-}
-`
+`var inputElements=document.getElementsByTagName("input");`
+`for(var i=0;i<inputElements.length;i++){`
+     `alert(inputElements[i].hasChildNodes());`
+`}`
 
 
 ## 五、DOM 属性 
@@ -264,46 +261,42 @@ for(var i=0;i<inputElements.length;i++){
 - 元素节点：
 
 
-`//测试元素节点,输出节点名称,节点的类型,节点的值
-  var liElements=document.getElementsByTagName("li");
-  for(var i=0;i<liElements.length;i++){
-     alert(liElements[i].nodeName);
-     alert(liElements[i].nodeType);
-     alert(liElements[i].nodeValue);
-  }
-`
+`//测试元素节点,输出节点名称,节点的类型,节点的值`
+  `var liElements=document.getElementsByTagName("li");`
+  `for(var i=0;i<liElements.length;i++){`
+     `alert(liElements[i].nodeName);`
+     `alert(liElements[i].nodeType);`
+     `alert(liElements[i].nodeValue);`
+  `}`
 
 
 - 属性节点：
-`//测试属性节点,输出属性节点名称,节点的类型,节点的值
-  var liElements=document.getElementsByTagName("li");
-  for(var i=0;i<liElements.length;i++){
-      var attrElement=liElements[i].getAttributeNode("value")
-      alert("attrElement.nodeName "+attrElement.nodeName);
-      alert("attrElement.nodeType "+attrElement.nodeType);
-      alert("attrElement.nodeValue "+liElements[i].getAttribute("value"));
-  }
-`
+`//测试属性节点,输出属性节点名称,节点的类型,节点的值`
+  `var liElements=document.getElementsByTagName("li");`
+  `for(var i=0;i<liElements.length;i++){`
+      `var attrElement=liElements[i].getAttributeNode("value")`
+      `alert("attrElement.nodeName "+attrElement.nodeName);`
+      `alert("attrElement.nodeType "+attrElement.nodeType);`
+      `alert("attrElement.nodeValue "+liElements[i].getAttribute("value"));`
+  `}`
+
 
 - 文本节点
+` //测试元素节点,输出节点名称,节点的类型,节点的值`
+  `var liElements=document.getElementsByTagName("li");`
+  `for(var i=0;i<liElements.length;i++){`
+   `alert(liElements[i].childNodes[0].nodeName);`
+   `alert(liElements[i].childNodes[0].nodeType);`
+   `alert(liElements[i].childNodes[0].nodeValue);`
 
-
-` //测试元素节点,输出节点名称,节点的类型,节点的值
-  var liElements=document.getElementsByTagName("li");
-  for(var i=0;i<liElements.length;i++){
-   alert(liElements[i].childNodes[0].nodeName);
-   alert(liElements[i].childNodes[0].nodeType);
-   alert(liElements[i].childNodes[0].nodeValue);
-
-   liElements[i].childNodes[0].nodeValue="南京";
-   alert(liElements[i].childNodes[0].nodeValue);
+   `liElements[i].childNodes[0].nodeValue="南京";`
+   `alert(liElements[i].childNodes[0].nodeValue);`
  
-   //另一种读取方法
-   alert(liElements[i].firstChild.nodeName);
-   alert(liElements[i].firstChild.nodeType);
-   alert(liElements[i].firstChild.nodeValue);
-  }
-`
+   `//另一种读取方法`
+   `alert(liElements[i].firstChild.nodeName);`
+   `alert(liElements[i].firstChild.nodeType);`
+   `alert(liElements[i].firstChild.nodeValue);`
+  `}`
 
 
 ### 4、替换节点 replaceChild()
@@ -313,24 +306,23 @@ for(var i=0;i<inputElements.length;i++){
 - 如果被插入的子节点还有子节点，则那些子节点也被插入到目标节点中
 
 
-` //方法一
-//  var cityElement=document.getElementById("city");
-//  var loveElement=document.getElementById("love");
-//  var cityChildElement=document.getElementById("beijing");
-//  var loveChildElement=document.getElementById("fankong");
-//  var oldElement=cityElement.replaceChild(loveChildElement,cityChildElement);
-//  loveElement.appendChild(oldElement);
-//  alert(oldElement.getAttribute("id")); 
+`//方法一`
+`//  var cityElement=document.getElementById("city");`
+`//  var loveElement=document.getElementById("love");`
+`//  var cityChildElement=document.getElementById("beijing");`
+`//  var loveChildElement=document.getElementById("fankong");`
+`//  var oldElement=cityElement.replaceChild(loveChildElement,cityChildElement);`
+`//  loveElement.appendChild(oldElement);`
+`//  alert(oldElement.getAttribute("id")); `
 
-  var cityElement=document.getElementById("city");
-         cityElement.onclick=function(){
-         var cityChildElement=document.getElementById("beijing");
-         var loveChildElement=document.getElementById("fankong");
-         var oldElement=cityElement.replaceChild(loveChildElement,cityChildElement);
-         loveElement.appendChild(oldElement);
-         alert(oldElement.getAttribute("id"));
-  }
-`
+  `var cityElement=document.getElementById("city");`
+         `cityElement.onclick=function(){`
+         `var cityChildElement=document.getElementById("beijing");`
+         `var loveChildElement=document.getElementById("fankong");`
+         `var oldElement=cityElement.replaceChild(loveChildElement,cityChildElement);`
+         `loveElement.appendChild(oldElement);`
+         `alert(oldElement.getAttribute("id"));`
+  `}`
 
 
 ### 5、查找属性节点 getAttribute()
@@ -342,19 +334,19 @@ for(var i=0;i<inputElements.length;i++){
 - getAttributeNode(属性的名称)--Node
 
 
-`  <li name="beijing" id="bj">北京</li> 
+ `<li name="beijing" id="bj">北京</li> `
     
-   //通过属性名获取属性的值
-     var  bjElement=document.getElementById("bj");
-     var attributeValue=eduElement.getAttribute("name");
-     alert("attributeValue    "+attributeValue);
+   `//通过属性名获取属性的值`
+     `var  bjElement=document.getElementById("bj");`
+     `var attributeValue=eduElement.getAttribute("name");`
+     `alert("attributeValue    "+attributeValue);`
         
-   //通过属性名获取属性的节点
-   var  bjNode=eduElement.getAttributeNode("name");
-       alert(eduNode.nodeValue);
-       alert(eduNode.nodeType);
-       alert(eduNode.nodeName);
-`
+   `//通过属性名获取属性的节点`
+   `var  bjNode=eduElement.getAttributeNode("name");`
+       `alert(eduNode.nodeValue);`
+       `alert(eduNode.nodeType);`
+       `alert(eduNode.nodeName);`
+
 
 ### 6、设置属性节点 setAttribute()
 - 将给定元素节点添加一个新的属性值或改变它的现有属性的值。element.setAttribute(attributeName,attributeValue);
@@ -363,16 +355,15 @@ for(var i=0;i<inputElements.length;i++){
 - 如果不存在，setAttribute()方法将先创建它再为其赋值。
 
 
- `   <li  id="bj" >北京</li> 
+`  <li  id="bj" >北京</li> `
+   `//获取元素的引用`
+   `var bjElement=document.getElementById("bj");`
+   `//设置属性值`
+   `bjElement.setAttribute("name","beijing");`
+   `//获取设置的属性值`
+   `var nameValue=bjElement.getAttribute("name");`
+   `alert("nameValue "+nameValue);`
 
-   //获取元素的引用
-   var bjElement=document.getElementById("bj");
-   //设置属性值
-   bjElement.setAttribute("name","beijing");
-   //获取设置的属性值
-   var nameValue=bjElement.getAttribute("name");
-   alert("nameValue "+nameValue);
-`
 
 
 ### 7、创建新元素节点 createElement()
@@ -381,20 +372,19 @@ for(var i=0;i<inputElements.length;i++){
 - 新元素节点不会自动添加到文档里，新节点没有 nodeParent 属性，它只是一个存在于 JavaScript 上下文的对象.
 - var pElement = document.createElement("p");
 
-`   //创建一个新的元素
-  var pElement=document.createElement("li");
-  //设置属性值
-  pElement.setAttribute("id","pid");
+` //创建一个新的元素`
+  `var pElement=document.createElement("li");`
+  `//设置属性值`
+  `pElement.setAttribute("id","pid");`
   
-  //获取父元素
-  var loveElement=document.getElementById("love");
-  //在父元素中增加子元素
-loveElement.appendChild(pElement);
+  `//获取父元素`
+  `var loveElement=document.getElementById("love");`
+  `//在父元素中增加子元素`
+`loveElement.appendChild(pElement);`
 
-  //通过id获取刚创建的元素
-  var pidElement=document.getElementById("pid");
-  alert(pidElement.getAttribute("id"));
-`
+  `//通过id获取刚创建的元素`
+  `var pidElement=document.getElementById("pid");`
+  `alert(pidElement.getAttribute("id"));`
 
 
 
@@ -404,10 +394,10 @@ loveElement.appendChild(pElement);
 - 方法的返回值：是一个指向新建节点的引用指针。它是一个文本节点，所以它的 nodeType 属性等于 3.
 - 新元素节点不会自动添加到文档里，新节点没有 nodeParent 属性
 
- `      var pElementText=document.createElement("li");
-  var textElement=document.createTextNode("南京");
-  pElementText.appendChild(textElement);
-`
+ `var pElementText=document.createElement("li");`
+  `var textElement=document.createTextNode("南京");`
+  `pElementText.appendChild(textElement);`
+
 
 
 ### 9、插入节点
@@ -417,15 +407,14 @@ loveElement.appendChild(pElement);
   - 该方法通常与 createElement() createTextNode() 配合使用
   - 新节点可以被追加给文档中的任何一个元素
 
- ` var newliElement=document.createElement("li");
- var textNode=document.createTextNode("北京");
- newliElement.appendChild(textNode);
- document.body.appendChild(newliElement);
+` var newliElement=document.createElement("li");`
+ `var textNode=document.createTextNode("北京");`
+ `newliElement.appendChild(textNode);`
+ `document.body.appendChild(newliElement);`
  
- var liElement=document.getElementsByTagName("li");
- var textValue=liElement[0].firstChild.nodeValue;
- alert(textValue);
-`
+ `var liElement=document.getElementsByTagName("li");`
+ `var textValue=liElement[0].firstChild.nodeValue;`
+ `alert(textValue);`
 
 
 - insertBefore()
@@ -433,33 +422,31 @@ loveElement.appendChild(pElement);
   - 节点 targetNode 必须是 element 元素的一个子节点
   - 该方法通常与 createElement() 和 createTextNode() 配合使用
 
-`<ul id="city">     <li value="beijing^" id="beijing">北京</li>        </ul>
-  <ul id="city01">   <li value="shanghai^" id="shanghai">上海</li>          </ul>
- //获取父节点
- var parentCityNode=document.getElementById("city");
- //获取子节点
- var beijingNode=document.getElementById("beijing");
- var shanghaiNode=document.getElementById("shanghai");
- //插入
- parentCityNode.insertBefore(shanghaiNode,beijingNode);`
+`<ul id="city">     <li value="beijing^" id="beijing">北京</li>        </ul>`
+  `<ul id="city01">   <li value="shanghai^" id="shanghai">上海</li>          </ul>`
+ `//获取父节点`
+ `var parentCityNode=document.getElementById("city");`
+ `//获取子节点`
+ `var beijingNode=document.getElementById("beijing");`
+ `var shanghaiNode=document.getElementById("shanghai");`
+ `//插入`
+ `parentCityNode.insertBefore(shanghaiNode,beijingNode);`
 
+`<ul id="city">`
+        `<li value="beijing^" id="beijing">北京</li>`
+ `</ul>`
+ `//获取父节点`
+ `var parentCityNode=document.getElementById("city");`
+ `//获取子节点`
+ `var beijingNode=document.getElementById("beijing");`
+ `//创建节点newShanghaiNode`
+ `var newShanghaiNode=document.createElement("li"); `
+ `//创建newShanghaiNode节点的文本节点`
+ `var newTextNode=document.createTextNode("上海");`
+`//在创建的节点上增加文本`
+ `newShanghaiNode.appendChild(newTextNode);`
+ `//插入节点`
+ `parentCityNode.insertBefore(newShanghaiNode,beijingNode);`
 
-
-`<ul id="city">
-        <li value="beijing^" id="beijing">北京</li>
- </ul>
- //获取父节点
- var parentCityNode=document.getElementById("city");
- //获取子节点
- var beijingNode=document.getElementById("beijing");
- //创建节点newShanghaiNode
- var newShanghaiNode=document.createElement("li"); 
- //创建newShanghaiNode节点的文本节点
- var newTextNode=document.createTextNode("上海");
-//在创建的节点上增加文本
- newShanghaiNode.appendChild(newTextNode);
- //插入节点
- parentCityNode.insertBefore(newShanghaiNode,beijingNode);
-`
 
 
