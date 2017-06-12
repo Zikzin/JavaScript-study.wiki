@@ -116,15 +116,14 @@ function test(){
      for(var i=0;i<tnameArray.length;i++){
              window.alert(tnameArray[i].value);
       } 
-  }
-`
+  }`
 
 
 
 `<input type="text" name="username" value="国庆60年_1" /><br>
   <input type="text" name="username" value="国庆60年_2" /><br>
   <input type="text" name="username" value="国庆60年_3" /><br>
-        <input type="button" name="ok" value="保存" id="ok"><br>
+  <input type="button" name="ok" value="保存" id="ok"><br>
 <script language="JavaScript">     
      //该方法返回是数组类型 
   var usernameElements=document.getElementsByName("username");
@@ -138,8 +137,7 @@ function test(){
            alert(this.value);
        }
 }
-</script>
-`
+</script>`
 
 
 ### 3、getElementsByTagName()
@@ -160,7 +158,7 @@ function test(){
 `
 
 
-`//   //处理input
+`//处理input
 // var inputElements=document.getElementsByTagName("input");
 //     //输出input标签的长度
 // //alert(inputElements.length);
