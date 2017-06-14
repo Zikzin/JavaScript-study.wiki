@@ -519,6 +519,13 @@ var oElement = document.getElementById ( sID )
 ### 16、显示弹出窗口（方案二） window.opener 
 - 用法：window.opener 返回的是创建当前窗口的那个窗口的引用，比如点击了a.htm上的一个链接而打开了b.htm，然后我们打算在b.htm上输入一个值然后赋予a.htm上的一个id为“name”的text中，就可以写为： window.opener.document.getElementById("name").value = "输入的数据";
 
-
-
-
+### 17、案例：
+- （1）dom操作表格 
+   - 为了跨浏览器，要创建tbody
+- （2）dom操作复选框
+   - 反选：`if(itemElement.checked){itemElement.checked = null;}else{itemElement.checked="checked";}`
+- （3） dom操作多选下拉列表 ？
+   - multiple能同时选多个，size=10，确定下拉框的长度。
+   - selectedIndex表示被选中的option的索引值，从0开始，-1表示没被选中，如果有多个被选中，selectedIndex永远是第一个被选中的值。
+   - JavaScript的数组是动态的数组，数组的长度是可变的，索引值也在变。（重点）
+- （4）剖析dom读取xml文件的思路
